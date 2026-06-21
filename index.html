@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planejamento e Organização Financeira</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+--primary-blue: #0c1b33;
+--secondary-blue: #1a2a3a;
+--accent-gold: #c5a059;
+--accent-gold-hover: #b38f4b;
+--text-dark: #2d3748;
+--text-light: #f7fafc;
+--card-bg: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); background-color: #f0f4f8; line-height: 1.6; }
+h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+
+.wrapper { display: flex; min-height: 100vh; width: 100%; }
+
+/* LADO ESQUERDO */
+.image-side {
+flex: 1.1;
+background: linear-gradient(rgba(12, 27, 51, 0.5), rgba(12, 27, 51, 0.8)), url('https://images.unsplash.com/photo-1591696205602-2f950c417cb9?q=80&w=1920&auto=format&fit=crop') no-repeat center center/cover;
+position: relative;
+display: flex;
+align-items: center;
+padding: 60px;
+color: white;
+}
+
+.image-content-box { position: sticky; top: 60px; z-index: 2; max-width: 580px; }
+.image-text h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 25px; color: #ffffff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+.image-text h1 span { color: var(--accent-gold); }
+.image-text p { font-size: 1.25rem; color: #e2e8f0; font-weight: 400; text-shadow: 0 2px 8px rgba(0,0,0,0.4); line-height: 1.5; margin-bottom: 30px; }
+
+.btn-discover {
+display: inline-flex;
+align-items: center;
+gap: 10px;
+background: transparent;
+color: #ffffff;
+border: 2px solid var(--accent-gold);
+padding: 14px 28px;
+border-radius: 8px;
+font-family: 'Montserrat', sans-serif;
+font-weight: 600;
+font-size: 1rem;
+text-decoration: none;
+text-transform: uppercase;
+transition: all 0.3s ease;
+}
+.btn-discover:hover { background-color: var(--accent-gold); transform: translateY(-2px); }
+
+/* LADO DIREITO */
+.content-side { flex: 1; background-color: #ffffff; display: flex; flex-direction: column; padding: 60px 50px; overflow-y: auto; justify-content: flex-start; }
+.content-container { width: 100%; max-width: 540px; margin: 0 auto; }
+
+.editorial-section { margin-bottom: 40px; scroll-margin-top: 40px; }
+.editorial-section h2 { font-size: 1.8rem; color: var(--primary-blue); margin-bottom: 15px; position: relative; padding-bottom: 10px; }
+.editorial-section h2::after { content: ''; position: absolute; bottom: 0; left: 0; width: 40px; height: 3px; background-color: var(--accent-gold); }
+.editorial-section p { color: #4a5568; font-size: 1.05rem; margin-bottom: 18px; text-align: justify; }
+
+.highlight-box { background-color: #f7fafc; border-left: 4px solid var(--accent-gold); padding: 20px; border-radius: 4px; margin: 25px 0; }
+.highlight-box h3 { font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 8px; }
+.highlight-box p { font-size: 0.95rem; color: #4a5568; }
+
+.pillars-list { margin-top: 25px; display: grid; grid-template-columns: 1fr; gap: 20px; }
+.pillar-card { display: flex; gap: 15px; align-items: flex-start; background: var(--card-bg); padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+.pillar-card i { color: var(--accent-gold); font-size: 1.4rem; margin-top: 2px; }
+.pillar-card h4 { font-size: 1.05rem; color: var(--primary-blue); margin-bottom: 4px; }
+.pillar-card p { font-size: 0.9rem; color: #718096; }
+
+.divider { height: 1px; background: linear-gradient(to right, #e2e8f0, rgba(226, 232, 240, 0)); margin: 40px 0; }
+
+/* FORMULÁRIO */
+.form-header { margin-bottom: 25px; }
+.form-header h3 { font-size: 1.5rem; color: var(--primary-blue); margin-bottom: 8px; }
+.form-header p { color: #718096; font-size: 0.95rem; }
+
+.form-group { margin-bottom: 22px; }
+.form-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; color: var(--secondary-blue); }
+.form-control { width: 100%; padding: 12px 16px; border: 1px solid #cbd5e0; border-radius: 8px; font-size: 1rem; font-family: 'Open Sans', sans-serif; transition: all 0.2s; color: var(--text-dark); }
+.form-control:focus { outline: none; border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15); }
+
+.radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.radio-option { display: flex; align-items: center; background: var(--card-bg); border: 1px solid #e2e8f0; padding: 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.radio-option:hover { background: #edf2f7; }
+.radio-option input { margin-right: 10px; accent-color: var(--accent-gold); width: 16px; height: 16px; }
+
+.lgpd-box { background-color: var(--card-bg); padding: 18px; border-radius: 8px; border-left: 4px solid var(--accent-gold); margin: 30px 0; font-size: 0.85rem; color: #4a5568; line-height: 1.6; border: 1px solid #e2e8f0; border-left-width: 4px; }
+.checkbox-container { display: flex; align-items: flex-start; margin-top: 12px; cursor: pointer; font-weight: 600; color: var(--primary-blue); }
+.checkbox-container input { margin-right: 10px; margin-top: 4px; accent-color: var(--accent-gold); width: 16px; height: 16px; }
+.terms-link { color: var(--accent-gold); text-decoration: underline; font-weight: 600; }
+
+.btn-cta {
+background-color: var(--accent-gold);
+color: white;
+padding: 16px 20px;
+font-family: 'Montserrat', sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+text-transform: uppercase;
+width: 100%;
+transition: all 0.3s;
+box-shadow: 0 5px 15px rgba(197, 160, 89, 0.25);
+}
+.btn-cta:hover { background-color: var(--accent-gold-hover); transform: translateY(-1px); }
+
+/* SEÇÃO DE TERMOS NO RODAPÉ */
+.footer-terms { margin-top: 50px; padding-top: 30px; border-top: 1px dashed #e2e8f0; scroll-margin-top: 40px; }
+.footer-terms h4 { font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 12px; }
+.footer-terms p { font-size: 0.85rem; color: #718096; margin-bottom: 10px; text-align: justify; }
+
+@media (max-width: 968px) {
+.wrapper { flex-direction: column; }
+.image-side { padding: 50px 20px; text-align: center; justify-content: center; min-height: 380px; }
+.image-content-box { position: static; max-width: 100%; }
+.image-text h1 { font-size: 2.2rem; }
+.image-text p { font-size: 1.1rem; }
+.content-side { padding: 40px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<div class="image-side">
+<div class="image-content-box">
+<div class="image-text">
+<h1>Construa seu Futuro com <span>Segurança</span> e Clareza</h1>
+<p>Um planejamento financeiro inteligente e personalizado é o verdadeiro alicerce para alcançar os seus objetivos mais ambiciosos com total previsibilidade.</p>
+</div>
+<a href="#info-patrimonio" class="btn-discover">
+Conhecer a Estratégia <i class="fa-solid fa-arrow-down"></i>
+</a>
+</div>
+</div>
+
+<div class="content-side">
+<div class="content-container">
+
+<div class="editorial-section" id="info-patrimonio">
+<h2>A Inteligência por trás da Estabilidade</h2>
+<p>Antes de pensar em taxas de retorno, as famílias e profissionais de sucesso concentram os seus esforços em uma fresta crucial do mercado: a <strong>organização estrutural</strong> do patrimônio.</p>
+<p>Sem um mapeamento claro de fluxo de caixa, liquidez e eficiência fiscal, qualquer decisão de alocação torna-se frágil diante das oscilações cotidianas. A verdadeira assessoria financeira foca em desenhar caminhos sólidos, respeitando a sua realidade e blindando as suas conquistas.</p>
+
+<div class="highlight-box">
+<h3>Gestão de Risco vs. Crescimento</h3>
+<p>Acelerar sem direção gera vulnerabilidade. O equilíbrio ideal consiste em proteger o que já foi conquistado enquanto se preparam as bases para os próximos passos estratégicos.</p>
+</div>
+
+<div class="pillars-list">
+<div class="pillar-card">
+<i class="fa-solid fa-layer-group"></i>
+<div>
+<h4>Planejamento Estratégico</h4>
+<p>Definição e mapeamento de prazos alinhados estritamente às suas metas de vida.</p>
+</div>
+</div>
+<div class="pillar-card">
+<i class="fa-solid fa-scale-balanced"></i>
+<div>
+<h4>Eficiência Otimizada</h4>
+<p>Estruturação inteligente dos recursos com foco em organização tributária e fiscal.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="form-header">
+<h3>Solicitar Diagnóstico Inicial</h3>
+<p>Responda às questões abaixo para obtermos uma visão preliminar do seu momento e agendarmos um atendimento exclusivo.</p>
+</div>
+
+<form action="#" method="POST">
+
+<div class="form-group">
+<label for="nome">Nome Completo</label>
+<input type="text" id="nome" name="nome" class="form-control" placeholder="Digite o seu nome completo" required>
+</div>
+
+<div class="form-group">
+<label for="whatsapp">WhatsApp (com DDD)</label>
+<input type="tel" id="whatsapp" name="whatsapp" class="form-control" placeholder="(00) 90000-0000" required>
+</div>
+
+<div class="form-group">
+<label for="email">E-mail de Contato</label>
+<input type="email" id="email" name="email" class="form-control" placeholder="nome@provedor.com" required>
+</div>
+
+<div class="form-group">
+<label for="cidade">Cidade / Estado</label>
+<input type="text" id="cidade" name="cidade" class="form-control" placeholder="Ex: São Paulo - SP" required>
+</div>
+
+<div class="form-group">
+<label for="profissao">Profissão</label>
+<input type="text" id="profissao" name="profissao" class="form-control" placeholder="Sua profissão ou cargo atual" required>
+</div>
+
+<div class="form-group">
+<label>Faixa de Renda Mensal</label>
+<select name="renda" class="form-control" required>
+<option value="" disabled selected>Selecione a sua faixa de renda</option>
+<option value="2k-4k">R$ 2.000 a R$ 4.000</option>
+<option value="4k-6k">R$ 4.000 a R$ 6.000</option>
+<option value="6k-8k">R$ 6.000 a R$ 8.000</option>
+<option value="8k-10k">R$ 8.000 a R$ 10.000</option>
+<option value="acima-10k">Acima de R$ 10.000</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Patrimônio acumulado aproximado</label>
+<select name="patrimonio" class="form-control" required>
+<option value="" disabled selected>Selecione o seu patrimônio estimado</option>
+<option value="30k-100k">R$ 30.000 a R$ 100.000</option>
+<option value="100k-300k">R$ 100.000 a R$ 300.000</option>
+<option value="300k-1m">R$ 300.000 a R$ 1.000.000</option>
+<option value="acima-1m">Acima de R$ 1.000.000</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Principal objetivo de organização</label>
+<select name="objetivo" class="form-control" required>
+<option value="" disabled selected>Qual é a sua meta prioritária?</option>
+<option value="reserva">Organizar Reserva de Emergência</option>
+<option value="carteira">Montar uma Carteira Estruturada</option>
+<option value="aumentar">Planejamento Patrimonial</option>
+<option value="aposentadoria">Planejar Aposentadoria</option>
+<option value="imovel">Compra de Imóvel</option>
+<option value="outro">Outro</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Você já possui acompanhamento financeiro profissional?</label>
+<div class="radio-group">
+<label class="radio-option">
+<input type="radio" name="acompanhamento_atual" value="sim" required> Sim
+</label>
+<label class="radio-option">
+<input type="radio" name="acompanhamento_atual" value="nao"> Não
+</label>
+</div>
+</div>
+
+<div class="form-group">
+<label>Gostaria de conversar com um especialista?</label>
+<div class="radio-group">
+<label class="radio-option">
+<input type="radio" name="conversar_especialista" value="sim" required> Sim
+</label>
+<label class="radio-option">
+<input type="radio" name="conversar_especialista" value="nao"> Não
+</label>
+</div>
+</div>
+
+<div class="lgpd-box">
+<p><strong>Tratamento de Dados:</strong> Autorizo expressamente o tratamento dos meus dados cadastrais para fins de contacto, qualificação do meu perfil e apresentação de soluções ligadas a assessoria de organização e planejamento financeiro de acordo com os termos da nossa <a href="#politica-privacidade" class="terms-link">Política de Privacidade</a> disposta no rodapé.</p>
+<label class="checkbox-container">
+<input type="checkbox" name="aceite_lgpd" required>
+<span>Li e concordo integralmente com os termos expostos.</span>
+</label>
+</div>
+
+<button type="submit" class="btn-cta">Receber Diagnóstico Especializado</button>
+
+</form>
+
+<div class="footer-terms" id="politica-privacidade">
+<h4>Política de Privacidade</h4>
+<p><strong>1. Coleta e Finalidade:</strong> Os dados deste formulário destinam-se unicamente à estruturação de um diagnóstico de organização e planejamento patrimonial.</p>
+<p><strong>2. Escopo:</strong> Nossos serviços abrangem assessoria consultiva, gestão de fluxo de caixa, inteligência fiscal e organização de recursos de longo prazo.</p>
+<p><strong>3. Sigilo:</strong> Todas as informações são estritamente confidenciais e protegidas em conformidade com a LGPD, sendo vedado o compartilhamento sem autorização prévia.</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(event) {
+    event.preventDefault(); // Evita o recarregamento padrão da página
+
+    const botaoSubmit = document.querySelector('.btn-cta');
+    botaoSubmit.disabled = true;
+    botaoSubmit.innerText = "Enviando...";
+
+    // Captura estritamente os campos mapeados do seu HTML original
+    const formData = {
+        nome: document.getElementById('nome').value,
+        whatsapp: document.getElementById('whatsapp').value,
+        email: document.getElementById('email').value,
+        cidade: document.getElementById('cidade').value,
+        profissao: document.getElementById('profissao').value,
+        renda: document.querySelector('select[name="renda"]').value,
+        patrimonio: document.querySelector('select[name="patrimonio"]').value,
+        objetivo: document.querySelector('select[name="objetivo"]').value,
+        acompanhamento_atual: document.querySelector('input[name="acompanhamento_atual"]:checked')?.value || '',
+        conversar_especialista: document.querySelector('input[name="conversar_especialista"]:checked')?.value || '',
+        aceite_lgpd: document.querySelector('input[name="aceite_lgpd"]').checked ? 'Aceito' : 'Não Aceito'
+    };
+
+    // COLE AQUI A SUA URL GERADA NO PASSO 3 (MANTENHA AS ASPAS)
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbx7731ib-c0EVydBNhztgjDuIy_I3azGYPCA57euO1-Np79QtvETrE33mSXFuLg5wVG/exec"; 
+
+    fetch(URL_APPS_SCRIPT, {
+        method: "POST",
+        mode: "no-cors", // Evita bloqueios de segurança do navegador localmente
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(() => {
+        alert('Diagnóstico solicitado com sucesso! Entraremos em contato em breve.');
+        document.querySelector('form').reset();
+    })
+    .catch(error => {
+        console.error('Erro ao enviar:', error);
+        alert('Ocorreu um erro no envio. Tente novamente mais tarde.');
+    })
+    .finally(() => {
+        botaoSubmit.disabled = false;
+        botaoSubmit.innerText = "Receber Diagnóstico Especializado";
+    });
+});
+</script>
+
+</body>
+</html>
